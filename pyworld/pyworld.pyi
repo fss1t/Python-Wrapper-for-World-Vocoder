@@ -6,6 +6,7 @@ default_frame_period: float
 default_f0_floor: float
 default_f0_ceil: float
 
+
 def dio(
     x: np.ndarray,
     fs: int,
@@ -57,12 +58,15 @@ def dio(
     """
     ...
 
+
 def harvest(
     x: np.ndarray,
     fs: int,
     f0_floor: float = ...,
     f0_ceil: float = ...,
     frame_period: float = ...,
+    allowed_range1: float = ...,
+    allowed_range3: float = ...,
 ) -> Tuple[np.ndarray, np.ndarray]:
     """Harvest F0 extraction algorithm.
 
@@ -81,6 +85,10 @@ def harvest(
     frame_period : float
         Period between consecutive frames in milliseconds.
         Default: 5.0
+    allowed_range1 : float
+        Default: 0.008
+    allowed_range3 : float
+        Default: 0.18
 
     Returns
     -------
@@ -90,6 +98,7 @@ def harvest(
         Temporal position of each frame.
     """
     ...
+
 
 def stonemask(
     x: np.ndarray, f0: np.ndarray, temporal_positions: np.ndarray, fs: int
@@ -114,6 +123,7 @@ def stonemask(
     """
     ...
 
+
 def get_cheaptrick_fft_size(fs: int, f0_floor: float = ...) -> int:
     """Calculate suitable FFT size for CheapTrick given F0 floor.
 
@@ -132,6 +142,7 @@ def get_cheaptrick_fft_size(fs: int, f0_floor: float = ...) -> int:
         Resulting FFT size.
     """
     ...
+
 
 def get_cheaptrick_f0_floor(fs: int, fft_size: int) -> float:
     """Calculates actual lower F0 limit for CheapTrick
@@ -152,6 +163,7 @@ def get_cheaptrick_f0_floor(fs: int, fft_size: int) -> float:
         Resulting lower F0 limit in Hz.
     """
     ...
+
 
 def cheaptrick(
     x: np.ndarray,
@@ -192,6 +204,7 @@ def cheaptrick(
         Spectral envelope (squared magnitude).
     """
     ...
+
 
 def d4c(
     x: np.ndarray,
@@ -237,6 +250,7 @@ def d4c(
     """
     ...
 
+
 def synthesize(
     f0: np.ndarray,
     spectrogram: np.ndarray,
@@ -267,6 +281,7 @@ def synthesize(
     """
     ...
 
+
 def get_num_aperiodicities(fs: int) -> int:
     """Calculate the required dimensionality to code D4C aperiodicity.
 
@@ -281,6 +296,7 @@ def get_num_aperiodicities(fs: int) -> int:
         Required number of coefficients.
     """
     ...
+
 
 def code_aperiodicity(aperiodicity: np.ndarray, fs: int) -> np.ndarray:
     """Reduce dimensionality of D4C aperiodicity.
@@ -298,6 +314,7 @@ def code_aperiodicity(aperiodicity: np.ndarray, fs: int) -> np.ndarray:
         Coded aperiodicity envelope.
     """
     ...
+
 
 def decode_aperiodicity(
     coded_aperiodicity: np.ndarray, fs: int, fft_size: int
@@ -320,6 +337,7 @@ def decode_aperiodicity(
     """
     ...
 
+
 def code_spectral_envelope(
     spectrogram: np.ndarray, fs: int, number_of_dimensions: int
 ) -> np.ndarray:
@@ -341,6 +359,7 @@ def code_spectral_envelope(
     """
     ...
 
+
 def decode_spectral_envelope(
     coded_spectral_envelope: np.ndarray, fs: int, fft_size: int
 ) -> np.ndarray:
@@ -361,6 +380,7 @@ def decode_spectral_envelope(
         Spectral envelope.
     """
     ...
+
 
 def wav2world(
     x: np.ndarray, fs: int, fft_size: Optional[int] = ..., frame_period: float = ...
