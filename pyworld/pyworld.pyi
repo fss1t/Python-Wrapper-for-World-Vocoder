@@ -261,7 +261,6 @@ def d4cb(
     fs: int,
     threshold: float = 0.85,
     frequency_interval: float = 3000.0,
-    fft_size: Optional[int] = None,
 ) -> np.ndarray:
     """D4C band aperiodicity estimation algorithm.
 
@@ -286,9 +285,6 @@ def d4cb(
         Default: 0.85
     frequency_interval : float
         Default: 3000.0
-    fft_size : int, None
-        Currently unused; the output size depends on `fs` and `frequency_interval`.
-        Default: None
 
     Returns
     -------

@@ -425,9 +425,8 @@ def d4cb(np.ndarray[double, ndim=1, mode="c"] x not None,
         np.ndarray[double, ndim=1, mode="c"] temporal_positions not None,
         int fs,
         threshold=0.85, 
-        frequency_interval=3000.0,
-        fft_size=None):
-    """D4C aperiodicity estimation algorithm.
+        frequency_interval=3000.0):
+    """D4C band aperiodicity estimation algorithm.
 
     Parameters
     ----------
@@ -450,18 +449,11 @@ def d4cb(np.ndarray[double, ndim=1, mode="c"] x not None,
         Default: 0.85
     frequency_interval : float
         Default: 3000.0
-    fft_size : int, None
-        FFT size to be used. When `None` (default) is used, the FFT size is computed
-        automatically as a function of the given input sample rate and the default F0 floor.
-        When `fft_size` is specified, it should match the FFT size used to compute
-        the spectral envelope (i.e. `fft_size=2*(sp.shape[1] - 1)`) in order to get the
-        desired results when resynthesizing.
-        Default: None
 
     Returns
     -------
     aperiodicity : ndarray
-        Aperiodicity (envelope, linear magnitude relative to spectral envelope).
+        Band aperiodicity, with shape (number of frames, number of bands).
     """
     cdef int x_length = <int>len(x)
     cdef int f0_length = <int>len(f0)
