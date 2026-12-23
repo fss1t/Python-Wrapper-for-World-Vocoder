@@ -65,8 +65,8 @@ def harvest(
     f0_floor: float = 71.0,
     f0_ceil: float = 800.0,
     frame_period: float = 5.0,
-    allowed_range1: float = 0.008,
-    allowed_range3: float = 0.18,
+    allowed_range_connect: float = 0.008,
+    allowed_range_extend: float = 0.18,
 ) -> Tuple[np.ndarray, np.ndarray]:
     """Harvest F0 extraction algorithm.
 
@@ -85,9 +85,9 @@ def harvest(
     frame_period : float
         Period between consecutive frames in milliseconds.
         Default: 5.0
-    allowed_range1 : float
+    allowed_range_connect : float
         Default: 0.008
-    allowed_range3 : float
+    allowed_range_extend : float
         Default: 0.18
 
     Returns
