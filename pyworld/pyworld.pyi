@@ -10,12 +10,12 @@ default_f0_ceil: float
 def dio(
     x: np.ndarray,
     fs: int,
-    f0_floor: float = ...,
-    f0_ceil: float = ...,
-    channels_in_octave: float = ...,
-    frame_period: float = ...,
-    speed: int = ...,
-    allowed_range: float = ...,
+    f0_floor: float = 71.0,
+    f0_ceil: float = 800.0,
+    channels_in_octave: float = 2.0,
+    frame_period: float = 5.0,
+    speed: int = 1,
+    allowed_range: float = 0.1,
 ) -> Tuple[np.ndarray, np.ndarray]:
     """DIO F0 extraction algorithm.
 
@@ -62,11 +62,11 @@ def dio(
 def harvest(
     x: np.ndarray,
     fs: int,
-    f0_floor: float = ...,
-    f0_ceil: float = ...,
-    frame_period: float = ...,
-    allowed_range1: float = ...,
-    allowed_range3: float = ...,
+    f0_floor: float = 71.0,
+    f0_ceil: float = 800.0,
+    frame_period: float = 5.0,
+    allowed_range1: float = 0.008,
+    allowed_range3: float = 0.18,
 ) -> Tuple[np.ndarray, np.ndarray]:
     """Harvest F0 extraction algorithm.
 
@@ -124,7 +124,7 @@ def stonemask(
     ...
 
 
-def get_cheaptrick_fft_size(fs: int, f0_floor: float = ...) -> int:
+def get_cheaptrick_fft_size(fs: int, f0_floor: float = 71.0) -> int:
     """Calculate suitable FFT size for CheapTrick given F0 floor.
 
     Parameters
@@ -170,9 +170,9 @@ def cheaptrick(
     f0: np.ndarray,
     temporal_positions: np.ndarray,
     fs: int,
-    q1: float = ...,
-    f0_floor: float = ...,
-    fft_size: Optional[int] = ...,
+    q1: float = -0.15,
+    f0_floor: float = 71.0,
+    fft_size: Optional[int] = None,
 ) -> np.ndarray:
     """CheapTrick harmonic spectral envelope estimation algorithm.
 
@@ -211,8 +211,9 @@ def d4c(
     f0: np.ndarray,
     temporal_positions: np.ndarray,
     fs: int,
-    threshold: float = ...,
-    fft_size: Optional[int] = ...,
+    threshold: float = 0.85,
+    frequency_interval: float = 3000.0,
+    fft_size: Optional[int] = None,
 ) -> np.ndarray:
     """D4C aperiodicity estimation algorithm.
 
@@ -235,6 +236,8 @@ def d4c(
         to be used in combination with the Harvest F0 estimator, which was designed to have
         a high voiced/unvoiced threshold (i.e. most frames will be considered voiced).
         Default: 0.85
+    frequency_interval : float
+        Default: 3000.0
     fft_size : int, None
         FFT size to be used. When `None` (default) is used, the FFT size is computed
         automatically as a function of the given input sample rate and the default F0 floor.
@@ -251,12 +254,56 @@ def d4c(
     ...
 
 
+def d4cb(
+    x: np.ndarray,
+    f0: np.ndarray,
+    temporal_positions: np.ndarray,
+    fs: int,
+    threshold: float = 0.85,
+    frequency_interval: float = 3000.0,
+    fft_size: Optional[int] = None,
+) -> np.ndarray:
+    """D4C band aperiodicity estimation algorithm.
+
+    Parameters
+    ----------
+    x : ndarray
+        Input waveform signal.
+    f0 : ndarray
+        Input F0 contour.
+    temporal_positions : ndarray
+        Temporal positions of each frame.
+    fs : int
+        Sample rate of input signal in Hz.
+    threshold : float
+        Threshold for aperiodicity-based voiced/unvoiced decision, in range 0 to 1.
+        If a value of 0 is used, voiced frames will be kept voiced. If a value > 0 is
+        used some voiced frames can be considered unvoiced by setting their aperiodicity
+        to 1 (thus synthesizing them with white noise). Using `threshold=0` will result
+        in the behavior of older versions of D4C. The current default of 0.85 is meant
+        to be used in combination with the Harvest F0 estimator, which was designed to have
+        a high voiced/unvoiced threshold (i.e. most frames will be considered voiced).
+        Default: 0.85
+    frequency_interval : float
+        Default: 3000.0
+    fft_size : int, None
+        Currently unused; the output size depends on `fs` and `frequency_interval`.
+        Default: None
+
+    Returns
+    -------
+    aperiodicity : ndarray
+        Band aperiodicity, with shape (number of frames, number of bands).
+    """
+    ...
+
+
 def synthesize(
     f0: np.ndarray,
     spectrogram: np.ndarray,
     aperiodicity: np.ndarray,
     fs: int,
-    frame_period: float = ...,
+    frame_period: float = 5.0,
 ) -> np.ndarray:
     """WORLD synthesis from parametric representation.
 
@@ -383,7 +430,7 @@ def decode_spectral_envelope(
 
 
 def wav2world(
-    x: np.ndarray, fs: int, fft_size: Optional[int] = ..., frame_period: float = ...
+    x: np.ndarray, fs: int, fft_size: Optional[int] = None, frame_period: float = 5.0
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Convenience function to do all WORLD analysis steps in a single call.
 
